@@ -315,7 +315,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;background:#eef4f9}
       <a href="#/archive" data-nav="archive">归档</a>
       <a href="#/about" data-nav="about">关于</a>
     </nav>
-    <span class="top-meta" id="topMeta">11 篇 · 2026</span>
+    <span class="top-meta" id="topMeta">12 篇 · 2026</span>
   </div>
 </header>
 
@@ -326,7 +326,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;background:#eef4f9}
       <h1>雾蓝手记</h1>
       <p>一个个人网站的折腾记录。换主题、改图标、加一张点赞表，也删掉不少按钮。写给以后忘了自己怎么改的自己。</p>
       <div class="hero-acts">
-        <a class="btn solid" href="#/p/local-avatar" id="readLatest">
+        <a class="btn solid" href="#/" id="readLatest">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7"/></svg>
           读最新一篇
         </a>
@@ -396,7 +396,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;background:#eef4f9}
           <dl class="kv">
             <dt>主题</dt><dd class="theme">Typecho-Theme-NekohaShizuku-HTML</dd>
             <dt>建站</dt><dd>2026 年 11 月</dd>
-            <dt>文章</dt><dd>11 篇 · 约 70 分钟</dd>
+            <dt>文章</dt><dd>12 篇 · 约 76 分钟</dd>
           </dl>
         </div>
 
@@ -485,6 +485,59 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;background:#eef4f9}
 <script>
 /* ===== 文章数据（改这里就能加文章：slug 唯一，body 是 HTML 片段） ===== */
 var POSTS = [
+  {
+    slug:'too-many-repos', date:'2026-12-28', read:6, tags:['开源','折腾'],
+    title:'改了没推的，比开源出去的多',
+    lead:'一个账号、几个公开仓库，看着挺清爽。但硬盘里改完没推的东西更多，所以每次想更新都先卡住——今天到底动哪个。',
+    body:[
+      '<p>想数一下最近更新了什么，我打开 GitHub。一个账号 <code>ovo-png</code>，几个仓库，页面干净得像刚整理过。</p>',
+      '<p>但这只是推上去的那部分。硬盘里、手机上、本地文件夹里，改完没推的东西比这多得多。开源出去的其实是一小半。</p>',
+      '<h2>公开的这点</h2>',
+      '<ul>',
+      '<li><code>ovo-png.github.io</code>：资源站，九十四次提交，最后动是 12 月 27 日改 <code>blog.html</code></li>',
+      '<li><code>Typecho-Theme-NekohaShizuku</code>：Typecho 主题，v1.0 和 v1.2 两个 tag，v1.2 在 12 月 25 日</li>',
+      '<li><code>Limbo-Emulator-x86-Microsoft</code>：模拟器修改版，最后一个发布是 <code>v01.68.40</code> 测试版，11 月 28 日</li>',
+      '<li>博客本体：昨天还在改，改的就是你现在看的这些</li>',
+      '<li>主题里还挂着一个 LocalAvatar 插件</li>',
+      '</ul>',
+      '<p>五条线，看着不多。问题在于它们都不是全部。</p>',
+      '<h2>没推的那些</h2>',
+      '<p>以下这些是真做过的，只是没进仓库：</p>',
+      '<ul>',
+      '<li>主题 v1.2 发出去之后，侧栏和封面逻辑又改过几轮，改到一半停在那</li>',
+      '<li>浏览器图标画了五个方向，最后只发了“折角便笺”那一套，另外四个躺在文件夹里</li>',
+      '<li>本地头像插件改过好几版，只推了一版给别人用</li>',
+      '<li>Limbo 的一些界面调整只装在自己手机上，没打包</li>',
+      '<li>几篇文章写了一半，标题定了，正文停在一半</li>',
+      '</ul>',
+      '<p>没推的原因都很普通：还没弄完、怕改坏了给别人添麻烦、没想好要不要发。没有一个是因为保密。攒着攒着就变成一堆“改过了但不算数”的东西。</p>',
+      '<h2>所以更不知道先动哪个</h2>',
+      '<p>公开仓库至少还有主次：主题有 tag，资源站有表，Limbo 有版本号。没推的那些连排序都没有——它们不欠任何人，谁都不急，于是谁都能先做，结果谁都没做。</p>',
+      '<p>这跟“项目太多”是两种累。公开项目是“有人可能在等”；没推的东西是“只有我自己知道它存在”。后者更容易烂在硬盘里。</p>',
+      '<h2>试过的三种排序，全失败了</h2>',
+      '<ul>',
+      '<li><strong>谁在用先修。</strong>问题是想提 issue 的人太少，没人提，就等于没人等。</li>',
+      '<li><strong>自己天天用的先修。</strong>资源站和博客我天天开，但它们已经好用了，没有“必须修”的理由。</li>',
+      '<li><strong>坏了的先修。</strong>翻一遍，坏的都是“再等等也不影响”的：一条空公告栏、一个没写的 LICENSE。</li>',
+      '</ul>',
+      '<p>三种方法指向同一个结论：都不紧急。而“都不紧急”就等于“永远不做”。</p>',
+      '<h2>现在用的规则</h2>',
+      '<p>第一条：<strong>一次只碰一个仓库</strong>。哪怕另一个看起来更好改，也不切。切来切去的成本比修 bug 高。</p>',
+      '<p>第二条：<strong>一周最多发一次版本</strong>。以前一天提十几次“Update xxx”，现在攒着。攒完会发现一半改动其实没必要。</p>',
+      '<p>第三条是给没推的那些用的：<strong>建一张清单，写清“停”还是“弃”</strong>。停 = 还会回来，弃 = 不做了。最怕的是不写，然后每隔一周重新纠结一次。</p>',
+      '<p>举个具体的：Limbo 那边 Windows 11 的性能，我不打算优化了。不是做不到，是不想在手机上折腾显示驱动。这句写进 README 之后，就不用每次打开仓库重新说服自己一遍。</p>',
+      '<h2>累是真的</h2>',
+      '<p>公开的东西放出去，会有一种奇怪的负债感：好像欠着所有人一次更新。实际上没有人催我，催我的是自己。</p>',
+      '<p>没推的东西则是另一种消耗：它们不催你，但它们一直在那，每次打开文件夹都能看见名字。</p>',
+      '<p>所以这篇的结论很朴素：</p>',
+      '<ul>',
+      '<li>仓库可以停，但要在说明里写清楚是“停”不是“弃”</li>',
+      '<li>一次只动一个，动完就发，别留半成品</li>',
+      '<li>不想做的事，写下来比硬撑有用</li>',
+      '</ul>',
+      '<blockquote>开源不是把所有东西都做完才发，而是决定哪一部分做完就够了。剩下的，允许它停在硬盘里。</blockquote>'
+    ]
+  },
   {
     slug:'res-site-history', date:'2026-12-27', read:7, tags:['建站','折腾'],
     title:'资源站也是从一堆代码块长出来的',
@@ -1127,6 +1180,12 @@ document.addEventListener('keydown', function(e){
 });
 
 /* ===== 启动 ===== */
+// 「读最新一篇」永远指向 POSTS 里的第一条，不写死 slug
+(function(){
+  var latest = document.getElementById('readLatest');
+  if (latest && POSTS.length) latest.setAttribute('href', '#/p/' + POSTS[0].slug);
+})();
+
 renderList();
 route();
 </script>
