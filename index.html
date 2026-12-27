@@ -185,6 +185,30 @@ aside{display:grid;gap:18px;position:sticky;top:88px}
 
 /* ============ 文章视图 ============ */
 article.post-view{max-width:none}
+/* ============ 侧栏搜索 ============ */
+.search{position:relative;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#f7fafc;border-radius:9px;padding:0 10px;transition:border-color .18s,background .18s,box-shadow .18s}
+.search:focus-within{border-color:#b9cddc;background:#fff;box-shadow:0 0 0 3px rgba(63,99,131,.08)}
+.search svg{flex:none;width:14px;height:14px;color:var(--ink-3)}
+.search input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:13.5px;padding:8px 0;color:var(--ink);appearance:none}
+.search input::placeholder{color:var(--ink-3)}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search-clear{flex:none;display:none;font-size:15px;line-height:1;color:var(--ink-3);padding:3px 2px}
+.search-clear.on{display:block}
+.search-clear:hover{color:var(--ink)}
+.search-hint{margin:8px 0 0;font-size:12px;color:var(--ink-3)}
+.search-hits{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
+.search-hits li{border-bottom:1px solid var(--line)}
+.search-hits li:last-child{border-bottom:0}
+.search-hits a{display:block;padding:9px 2px 9px}
+.search-hits a:hover{background:#f7fafc}
+.search-hits .t{display:block;font-size:13px;line-height:1.55;color:var(--ink)}
+.search-hits .t mark{background:#e8f0f7;color:var(--blue-deep);padding:0 1px;border-radius:2px}
+.search-hits .m{display:block;margin-top:1px;font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.search-hits .s{display:block;margin-top:3px;font-size:12px;line-height:1.65;color:var(--ink-2)}
+.search-hits .s mark{background:#f2e7d8;color:#8a5a2b;padding:0 1px;border-radius:2px}
+.search-hits .empty{display:block;padding:10px 2px;font-size:12.5px;color:var(--ink-3)}
+
+
 .post-head{margin:0 0 30px;padding-bottom:22px;border-bottom:1px solid var(--line)}
 .post-head .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12.5px;color:var(--ink-3);margin-bottom:12px;font-variant-numeric:tabular-nums}
 .post-head .meta .dot{color:#c3d2de}
@@ -208,6 +232,8 @@ article.post-view{max-width:none}
   overflow-x:auto;margin:0 0 22px;font-size:13.5px;line-height:1.75;
 }
 .prose pre code{background:none;padding:0;color:inherit;font-size:13.5px}
+.prose ul{margin:0 0 20px;padding-left:1.15em}
+.prose li{margin:0 0 9px}
 .prose blockquote{
   margin:0 0 22px;padding:2px 0 2px 16px;border-left:2px solid #b9cfe1;
   color:#4a5c6d;font-size:15.5px;
@@ -286,7 +312,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;background:#eef4f9}
       <a href="#/archive" data-nav="archive">归档</a>
       <a href="#/about" data-nav="about">关于</a>
     </nav>
-    <span class="top-meta" id="topMeta">6 篇 · 2026</span>
+    <span class="top-meta" id="topMeta">9 篇 · 2026</span>
   </div>
 </header>
 
@@ -367,8 +393,19 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;background:#eef4f9}
           <dl class="kv">
             <dt>主题</dt><dd class="theme">Typecho-Theme-NekohaShizuku-HTML</dd>
             <dt>建站</dt><dd>2026 年 11 月</dd>
-            <dt>文章</dt><dd>6 篇 · 约 36 分钟</dd>
+            <dt>文章</dt><dd>9 篇 · 约 57 分钟</dd>
           </dl>
+        </div>
+
+        <div class="card">
+          <h3>搜索</h3>
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+            <input id="q" type="search" placeholder="标题、正文、标签" autocomplete="off" spellcheck="false" aria-label="搜索文章">
+            <button class="search-clear" id="qClear" type="button" aria-label="清空搜索">×</button>
+          </div>
+          <p class="search-hint" id="qHint">输入关键词试试</p>
+          <ul class="search-hits" id="qHits" role="listbox" aria-live="polite" hidden></ul>
         </div>
 
         <div class="card">
@@ -435,7 +472,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;background:#eef4f9}
 <footer>
   <div class="wrap foot-in">
     <span class="sig">ℤ𝕏工作室 X 𝑆𝑝𝑧工作室</span>
-    <span>2026 Copyright © NekohaShizuku-love.github.io</span>
+    <span>2026 Copyright © ovo-png.github.io</span>
     <a href="#/" id="toTop">回到顶部</a>
   </div>
 </footer>
@@ -445,6 +482,69 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;background:#eef4f9}
 <script>
 /* ===== 文章数据（改这里就能加文章：slug 唯一，body 是 HTML 片段） ===== */
 var POSTS = [
+  {
+    slug:'limbo-microsoft', date:'2026-12-27', read:7, tags:['Android','模拟器','开源'],
+    title:'在手机上装一个 Windows：Limbo-Emulator-Microsoft',
+    lead:'手机上跑 Windows 这件事，我一直当玩具。直到把 Limbo 的资源拆开、重画、重新打包，玩具才变成能用的东西。',
+    body:[
+      '<p>Limbo 是 Android 上的 QEMU 前端：一个 APK，里面塞着虚拟机和一套配置界面。原版能跑，但界面糙、中文读着别扭、ARM 那侧基本没人管。我的这个分支就干三件事：把界面重画一遍，把 ARM 补上，把说明写清楚。</p>',
+      '<h2>两个版本，分工不一样</h2>',
+      '<ul>',
+      '<li><code>x86</code> 版：在手机上跑 x64 / x86 架构的系统。</li>',
+      '<li><code>ARM</code> 版：跑 ARM 架构的系统。这也是 Limbo 第一个改 ARM 的分支——原版只有 x86 侧。</li>',
+      '</ul>',
+      '<p>选错版本的表现通常是：镜像挂上了，开机界面一直转，然后什么都没有。</p>',
+      '<h2>实测能进系统的</h2>',
+      '<p>这些都是我自己跑进过桌面、不是"理论上支持"：</p>',
+      '<ul>',
+      '<li><strong>Android</strong>：6</li>',
+      '<li><strong>Windows</strong>：11 / 10 / 8.1 / 8 / 7 / Vista / XP / 98 / 96 / 3.1 / 1.0，以及 MT、RT、CE、ME、TP，Server 2003 / 2012 / 2016 / 2022</li>',
+      '<li><strong>Linux</strong>：Ubuntu、Debian、Raspberry Pi OS、Kali、ChromeOS（Chromium OS）、Mint、fnOS</li>',
+      '</ul>',
+      '<p>反过来说，没在这张表里的不等于跑不了，只是我没测过。别把手上的镜像当必然成功。</p>',
+      '<h2>仓库里放的到底是什么</h2>',
+      '<p>不是整套源码，是<strong>改造层</strong>：<code>AndroidManifest.xml</code>、<code>res.zip</code>、<code>resources.arsc</code>、<code>smali.zip</code>。也就是说，你 clone 下来拿到的是"哪里改了、怎么改"，APK 得按 README 说明自己合。想看完整工程去上游。</p>',
+      '<h2>三份文档，缺一不可</h2>',
+      '<ul>',
+      '<li><code>NOTICE.md</code>：非官方二次开发版，与 Microsoft 没有任何隶属关系，名字里的 Microsoft 只是构建标识；上游 Limbo 仍是 <code>GPL-2.0-or-later</code>；本项目不提供任何系统镜像。</li>',
+      '<li><code>SECURITY.md</code>：只覆盖本修改版自己的代码与打包产物。上游 QEMU 和第三方镜像的漏洞，请报给上游。</li>',
+      '<li><code>LICENSE</code>：本仓库的资源部分用 MIT，上游代码照旧受 GPL 约束。两者不冲突，但别混着说。</li>',
+      '</ul>',
+      '<h2>最容易踩的三个坑</h2>',
+      '<ul>',
+      '<li>镜像格式必须是 <code>qcow2</code> 或 <code>vhd</code>。扔个 iso 进去，多半停在引导上。</li>',
+      '<li>Win10/11 在 8GB 内存的手机上会非常难受，能进桌面，但点一下要等三秒。这不是优化问题，是物理问题。</li>',
+      '<li>别指望拿它办公。它是能让你看见另一个系统的窗户，不是替代品。</li>',
+      '</ul>',
+      '<h2>地址</h2>',
+      '<p>仓库：<code>github.com/ovo-png/Limbo-Emulator-x86-Microsoft</code><br>上游：<code>github.com/limboemu/limbo</code><br>最新发布：<code>v01.68.40</code>（测试版）</p>',
+      '<blockquote>模拟器不能替你干活，但它能在公交车上给你一台装着 Windows 98 的电脑。这件事本身就值得。</blockquote>'
+    ]
+  },
+  {
+    slug:'theme-1-2', date:'2026-12-27', read:8, tags:['Typecho','主题','开源'],
+    title:'1.2：把侧栏补起来',
+    lead:'1.0 放上去之后收到最多的反馈是"侧栏太空"。这一版主要就干这件事：给侧栏加两个真能用的小卡片。',
+    body:[
+      '<p>上一版见另一篇 <code>1.0</code> 的记录。那版的目标只有一个：别人装上能跑起来。跑起来之后，问题立刻变成了"页面右边一整列是空的"。</p>',
+      '<h2>新增一：音乐播放器</h2>',
+      '<p>播放器读的是主题设置里填的音乐文件夹，不内置歌，也不自动播。列表里有什么就放什么，封面可以单独配一张；没配封面的时候退回站点头像，不至于出现一个空方块。</p>',
+      '<p>支持的格式：<code>mp3 / m4a / aac / ogg / oga / wav / flac / weba</code>。扫描时按扩展名过滤，其余文件直接忽略，不会把整个 uploads 目录都列出来。</p>',
+      '<h2>新增二：赞助码</h2>',
+      '<p>一个独立卡片：二维码加一句话。标题没填、或者还留着旧默认的"赞助"，一律显示成"请我喝咖啡"。二维码留空则整块不出现——空卡片比没有卡片更难看。</p>',
+      '<h2>顺带做的</h2>',
+      '<ul>',
+      '<li>主题设置从 11 项涨到 18 项：多了音乐目录、音乐封面、赞助标题、赞助二维码、赞助说明几个字段。</li>',
+      '<li>侧栏两个卡片都做成独立 <code>aside.widget</code>，和主题原有模块样式一致，没有另起一套外观。</li>',
+      '<li>仓库拆成 <code>v1.0</code> / <code>v1.2</code> 两个完整版本目录，回退不用翻提交历史。</li>',
+      '<li>README 重写：目录索引、功能支持表、效果图、两种安装方式一次补齐。</li>',
+      '<li>底部的备案号更正：吉 → 苏。之前那份是从旧站直接抄过来的。</li>',
+      '</ul>',
+      '<pre><code>cd usr/themes\ngit clone https://github.com/ovo-png/Typecho-Theme-NekohaShizuku.git Typecho-Theme</code></pre>',
+      '<p>覆盖前照例备份。你在本地改过的样式和文案，会被新包盖掉；主题设置项存在数据库里，不会丢，但字段名有增补，进后台点一遍确认更稳。</p>',
+      '<blockquote>侧栏不是装饰。它是你不在线的时候，替你说完那半句话的地方。</blockquote>'
+    ]
+  },
   {
     slug:'local-avatar', date:'2026-12-25', read:6, tags:['Typecho','折腾'],
     title:'头像这件事：从 Gravatar 换成本地文件',
@@ -460,6 +560,42 @@ var POSTS = [
       '<h2>顺手做的事</h2>',
       '<p>未登录访客用一张固定的默认图，不再拼邮箱去猜；站长自己的兜底头像指向主题里的 <code>images/author.jpg</code>，这样换主机、换域名，头像都跟着文件走。</p>',
       '<blockquote>能自己存的东西就自己存。依赖外部服务不叫省事，叫把出事的时间交给别人定。</blockquote>'
+    ]
+  },
+  {
+    slug:'theme-1-0', date:'2026-12-21', read:6, tags:['Typecho','主题','开源'],
+    title:'1.0：先把能用的那版放上去',
+    lead:'"再改改"没有尽头，所以我先把第一版放出去了。它不完整，但别人装上不会报错。',
+    body:[
+      '<p>这套主题在本地躺了很久。每次想开源，都会先想到一堆还没做的事：说明没写、图没截、某个页面在窄屏上还会挤。于是又拖一个月。最后决定先把范围砍到"能装、能用"，剩下的留给下一版。</p>',
+      '<h2>1.0 里有什么</h2>',
+      '<p>十五个文件，一套完整站点该有的页面都在：</p>',
+      '<ul>',
+      '<li><code>index.php</code> / <code>post.php</code> / <code>page.php</code> / <code>archive.php</code> / <code>comments.php</code></li>',
+      '<li><code>header.php</code> / <code>footer.php</code> / <code>sidebar.php</code> / <code>404.php</code></li>',
+      '<li><code>page_archives.php</code>（归档页）与 <code>page_no_sidebar.php</code>（无侧栏页）两个模板</li>',
+      '<li><code>functions.php</code>，以及 <code>css/</code>、<code>js/</code>、<code>images/</code> 三个资源目录</li>',
+      '</ul>',
+      '<h2>已经能用的功能</h2>',
+      '<ul>',
+      '<li>本地头像：优先读本地文件，读不到再回落 gravatar，最后是主题自带的默认图。</li>',
+      '<li>点赞：按用户去重，计数落在自己的库里，不用 cookie 糊弄。</li>',
+      '<li>评论：可以直接删，管理员权限单独处理。</li>',
+      '<li>卡片式排版、移动端适配、语义化 HTML，11 个主题设置项。</li>',
+      '</ul>',
+      '<h2>刻意没做的</h2>',
+      '<p>音乐播放器、赞助码、用户等级分化，这三个在 1.0 里都没有。不是忘了，是加进去就得跟着解释怎么配：播放器要讲目录和格式，赞助要讲二维码怎么传，等级要讲规则。第一版我想让它"装上就能看到自己站的样子"，而不是先读一篇说明书。</p>',
+      '<h2>装法</h2>',
+      '<pre><code># 方式一：解压到 usr/themes/，确保能直接看到 index.php\n# 方式二：\ncd usr/themes\ngit clone https://github.com/ovo-png/Typecho-Theme-NekohaShizuku.git Typecho-Theme</code></pre>',
+      '<p>解压完多套一层文件夹是最常见的失败原因，后台会认不到主题。装好后进「外观」，点启用，显示"启用中"就成了。</p>',
+      '<h2>这版已知的不足</h2>',
+      '<ul>',
+      '<li>说明文档太薄，README 只有半页，效果图也没截。</li>',
+      '<li>侧栏模块偏少，右侧一列容易空。</li>',
+      '<li>没有版本目录，想回退只能翻提交历史。</li>',
+      '</ul>',
+      '<p>这三条在 <code>1.2</code> 里都补了，具体见另一篇。</p>',
+      '<blockquote>第一版不追求完整，只追求"别人装上不报错"。剩下的，交给下一版。</blockquote>'
     ]
   },
   {
@@ -792,6 +928,128 @@ document.getElementById('toTop').addEventListener('click', function(e){
   e.preventDefault();
   location.hash = '#/';
   window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+/* ===== 侧栏搜索 ===== */
+var qEl = document.getElementById('q');
+var qClear = document.getElementById('qClear');
+var qHits = document.getElementById('qHits');
+var qHint = document.getElementById('qHint');
+
+POSTS.forEach(function(p){
+  // 正文去掉标签、还原实体，保留原始大小写用于展示摘要
+  p._text = String(p.lead + ' ' + p.body.join(' '))
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, ' ')
+    .trim();
+  p._hay = (p.title + ' ' + p.tags.join(' ') + ' ' + p._text).toLowerCase();
+});
+
+function escHtml(str){
+  return String(str).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+  });
+}
+function markAt(text, i, len){
+  return escHtml(text.slice(0, i)) + '<mark>' + escHtml(text.slice(i, i + len)) + '</mark>' + escHtml(text.slice(i + len));
+}
+function markText(text, kw){
+  var i = text.toLowerCase().indexOf(kw);
+  return i < 0 ? escHtml(text) : markAt(text, i, kw.length);
+}
+// 取命中处前后一小段，让「为什么命中」看得见
+function excerpt(text, i, len){
+  var before = 16, after = 34;
+  var start = Math.max(0, i - before), end = Math.min(text.length, i + len + after);
+  var out = markAt(text.slice(start, end), i - start, len);
+  return (start > 0 ? '…' : '') + out + (end < text.length ? '…' : '');
+}
+
+function runSearch(raw){
+  var kw = (raw || '').trim().toLowerCase();
+  qClear.classList.toggle('on', !!kw);
+
+  if (!kw){
+    qHits.hidden = true;
+    qHits.innerHTML = '';
+    qHint.textContent = '共 ' + POSTS.length + ' 篇，输入关键词试试';
+    return;
+  }
+
+  var all = POSTS.filter(function(p){ return p._hay.indexOf(kw) >= 0; });
+  var res = all.slice(0, 6);
+
+  var tip = '';
+  if (/^[a-z]$/.test(kw)) tip = '单字母会命中正文里的英文（如 Microsooft、comments），建议多输几位。';
+
+  qHint.textContent = all.length
+    ? (all.length > 6 ? '前 6 条，共 ' + all.length + ' 篇' : '找到 ' + all.length + ' 篇') + (tip ? ' ' + tip : '')
+    : (tip || '没有匹配的文章');
+
+  qHits.hidden = false;
+  qHits.innerHTML = res.length ? res.map(function(p){
+    var inTitle = p.title.toLowerCase().indexOf(kw) >= 0;
+    var inTag = p.tags.join(' ').toLowerCase().indexOf(kw) >= 0;
+    var ti = p._text.toLowerCase().indexOf(kw);
+    var where = inTitle ? '标题' : (inTag ? '标签' : '正文');
+    var snip = (!inTitle && ti >= 0) ? '<span class="s">' + excerpt(p._text, ti, kw.length) + '</span>' : '';
+    return '<li><a href="#/p/' + p.slug + '">' +
+      '<span class="t">' + (inTitle ? markText(p.title, kw) : escHtml(p.title)) + '</span>' +
+      '<span class="m">' + p.date + ' · 约 ' + p.read + ' 分钟 · 命中在' + where + '</span>' +
+      snip +
+    '</a></li>';
+  }).join('') : '<li><span class="empty">换个词试试，比如「头像」「动画」。</span></li>';
+}
+
+qEl.addEventListener('input', function(){ runSearch(qEl.value); });
+
+qEl.addEventListener('keydown', function(e){
+  if (e.key === 'Enter'){
+    var first = qHits.querySelector('a');
+    if (first) first.click();
+  } else if (e.key === 'Escape'){
+    qEl.value = ''; runSearch('');
+  }
+});
+
+qClear.addEventListener('click', function(){
+  qEl.value = ''; runSearch(''); qEl.focus();
+});
+
+qHits.addEventListener('click', function(e){
+  var a = e.target.closest ? e.target.closest('a') : null;
+  if (!a) return;
+  e.preventDefault();
+  qEl.value = ''; runSearch('');
+  qEl.blur();
+
+  var href = a.getAttribute('href');
+  if (location.hash === href){
+    // 已经在这篇里：不产生 hashchange，直接回到顶部
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  } else {
+    location.hash = href;
+  }
+});
+
+document.querySelector('.search').addEventListener('click', function(e){
+  if (e.target === qEl) return;
+  qEl.focus();
+});
+
+runSearch('');
+
+document.addEventListener('keydown', function(e){
+  if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')){
+    e.preventDefault();
+    qEl.focus();
+    qEl.select();
+  }
 });
 
 /* ===== 启动 ===== */
